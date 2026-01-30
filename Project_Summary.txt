@@ -1,0 +1,10 @@
+PROJECT SUMMARY – DATA MODELING (POWER BI)
+
+Schema Type:
+This project uses a Star Schema design. The Sales_Fact table is kept as the central fact table, connected to multiple dimension tables such as Date_Dim, Product_Dim, Customer_Dim, and Region_Dim. A separate Returns_Fact table is modeled as a second fact table and linked to the same dimensions where applicable. This design improves performance, simplifies filtering, and makes the model easy to understand and maintain.
+
+Relationship Rationale and Filter Flow:
+All relationships are created using a Many-to-One cardinality, where dimension tables are on the ‘one’ side and fact tables are on the ‘many’ side. Cross-filter direction is set to Single to avoid ambiguity and ensure controlled filter flow from dimensions to fact tables. Bidirectional filtering is avoided unless absolutely necessary. Inactive relationships are used where required (for example, with Returns_Fact and Date_Dim) to support specific analytical scenarios.
+
+Issues Encountered and Resolution:
+Initially, errors occurred while loading data from Excel files due to inconsistent formats and duplicate records. These issues were resolved by cleaning the data in Power Query, removing duplicates, correcting data types, and validating column values. Primary keys and foreign keys were clearly defined, and relationships were re-created to ensure proper joins between tables. Data categories were assigned to relevant columns, and hierarchies were built for Date, Region, and Product dimensions. Finally, Matrix visuals were used to validate the model through multiple checks, confirming that relationships, filters, and aggregations work correctly.
